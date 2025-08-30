@@ -1,0 +1,26 @@
+services:
+  backend:
+    image: piyushbajpai685/mern-backend:latest
+    ports:
+      - "8000:8000"
+    environment:
+      - MONGO_URI=mongodb+srv://admin:Piyush11@cluster0.vd2hbqx.mongodb.net/Todo-App
+      - GMAIL_USERNAME=piyushbajpai685@gmail.com
+      - GMAIL_PASSWORD=123456789
+      - JWT_SECRET=thisisasecretkey
+
+  frontend:
+    image: piyushbajpai685/mern-frontend:latest
+    ports:
+      - "3000:80"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+  
+  mongo:
+    image: mongo:6
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
